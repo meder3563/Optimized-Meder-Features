@@ -26,7 +26,9 @@ public class OmfConfigScreen extends Screen {
         int x = this.width / 2 - w / 2;
         int y = this.height / 4 - 8;
 
-        this.addRenderableOnly(new StringWidget(0, 12, this.width, 9, this.title, this.font).alignCenter());
+        Button titleLabel = Button.builder(this.title, b -> { }).bounds(x, 12, w, 20).build();
+        titleLabel.active = false;
+        this.addRenderableWidget(titleLabel);
 
         this.addRenderableWidget(new OmfSlider(x, y, w, 20, "omf.hand_main", 25, 200, cfg.handScaleMain,
                 v -> cfg.handScaleMain = v));
