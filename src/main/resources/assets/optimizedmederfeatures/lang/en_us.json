@@ -1,0 +1,8 @@
+{
+  "omf.title": "Optimized Meder Features",
+  "omf.open": "Optimized Meder Features settings",
+  "omf.hand_main": "Main hand item size: %s%%",
+  "omf.hand_off": "Off hand item size: %s%%",
+  "omf.fire_height": "Fire height: %s",
+  "omf.reset": "Reset"
+}

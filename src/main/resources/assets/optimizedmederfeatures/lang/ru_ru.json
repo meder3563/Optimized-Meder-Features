@@ -1,0 +1,8 @@
+{
+  "omf.title": "Optimized Meder Features",
+  "omf.open": "Настройки Optimized Meder Features",
+  "omf.hand_main": "Размер предмета в основной руке: %s%%",
+  "omf.hand_off": "Размер предмета во второй руке: %s%%",
+  "omf.fire_height": "Высота огня: %s",
+  "omf.reset": "Сбросить"
+}
