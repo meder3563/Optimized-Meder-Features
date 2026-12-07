@@ -13,6 +13,9 @@ public class KillEffectDef {
 
     public List<ParticleDef> particles = new ArrayList<>();
 
+    /** Optional own sound of this effect (otherwise the global kill sound is used). */
+    public SoundDef sound;
+
     public transient String id;
     public transient boolean builtin;
 
@@ -42,6 +45,13 @@ public class KillEffectDef {
         p.vz = vz;
         this.particles.add(p);
         return this;
+    }
+
+    public static class SoundDef {
+        /** Sound id, e.g. "minecraft:entity.firework_rocket.blast". */
+        public String id;
+        public double volume = 1.0;
+        public double pitch = 1.0;
     }
 
     public static class ParticleDef {

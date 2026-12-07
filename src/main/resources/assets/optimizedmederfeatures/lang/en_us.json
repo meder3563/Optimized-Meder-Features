@@ -19,5 +19,19 @@
   "omf.effect.totem": "Totem burst",
   "omf.effect.hearts": "Hearts",
   "omf.tip_none": "Turn all kill effects off",
-  "omf.tip_add": "Add effect: creates a template file and opens the folder (then press Reload files)"
+  "omf.tip_add": "Add effect: creates a template file and opens the folder (then press Reload files)",
+  "omf.particles": "Particle amount: %s%%",
+  "omf.sound_button": "Kill sound...",
+  "omf.sound_title": "Kill sound",
+  "omf.sound_enabled": "Kill sound: %s",
+  "omf.sound_volume": "Volume: %s%%",
+  "omf.sound_pitch": "Pitch: %s%%",
+  "omf.snd.entity.generic.explode": "Explosion",
+  "omf.snd.item.totem.use": "Totem",
+  "omf.snd.entity.lightning_bolt.thunder": "Thunder",
+  "omf.snd.entity.experience_orb.pickup": "XP orb",
+  "omf.snd.entity.player.levelup": "Level up",
+  "omf.snd.block.anvil.land": "Anvil",
+  "omf.snd.entity.firework_rocket.blast": "Firework",
+  "omf.snd.entity.ender_dragon.growl": "Dragon"
 }

@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Client-side kill effects: remembers the last entity you hit and plays the enabled effects when it dies. */
+/** Client-side kill effects: remembers the last entity you hit and plays particles and sound when it dies. */
 public final class KillEffects {
 
     private static Entity target;
@@ -37,27 +37,50 @@ public final class KillEffects {
 
     private static void trigger(LivingEntity entity) {
         OmfConfig cfg = OmfConfig.get();
-        if (!cfg.killEffectEnabled) return;
         if (!(entity instanceof Player) && !cfg.killEffectMobs) return;
-
-        List<KillEffectDef> active = new ArrayList<>();
-        for (KillEffectDef def : KillEffectManager.all()) {
-            if (cfg.enabledKillEffects.contains(def.id)) active.add(def);
-        }
-        if (active.isEmpty()) return;
 
         Level level = entity.level();
         double x = entity.getX();
         double y = entity.getY() + entity.getBbHeight() * 0.5;
         double z = entity.getZ();
 
-        if (cfg.killEffectRandom) {
-            KillEffectDef pick = active.get(level.getRandom().nextInt(active.size()));
-            KillEffectManager.play(pick, level, x, y, z);
-        } else {
-            for (KillEffectDef def : active) {
-                KillEffectManager.play(def, level, x, y, z);
+        List<KillEffectDef> played = new ArrayList<>();
+        if (cfg.killEffectEnabled) {
+            List<KillEffectDef> active = new ArrayList<>();
+            for (KillEffectDef def : KillEffectManager.all()) {
+                if (cfg.enabledKillEffects.contains(def.id)) active.add(def);
             }
+            if (!active.isEmpty()) {
+                if (cfg.killEffectRandom) {
+                    played.add(active.get(level.getRandom().nextInt(active.size())));
+                } else {
+                    played.addAll(active);
+                }
+                for (KillEffectDef def : played) {
+                    KillEffectManager.play(def, level, x, y, z);
+                }
+            }
+        }
+
+        if (cfg.killSoundEnabled) {
+            playSounds(cfg, level, x, y, z, played);
+        }
+    }
+
+    private static void playSounds(OmfConfig cfg, Level level, double x, double y, double z, List<KillEffectDef> played) {
+        float volume = cfg.killSoundVolume / 100.0F;
+        boolean needGlobal = played.isEmpty();
+        for (KillEffectDef def : played) {
+            if (def.sound != null && def.sound.id != null && !def.sound.id.isBlank()) {
+                KillSounds.play(level, x, y, z, def.sound.id, (float) def.sound.volume * volume, (float) def.sound.pitch);
+            } else {
+                needGlobal = true;
+            }
+        }
+        if (needGlobal) {
+            String id = cfg.killSoundCustomId != null && !cfg.killSoundCustomId.isBlank()
+                    ? cfg.killSoundCustomId : cfg.killSoundId;
+            KillSounds.play(level, x, y, z, id, volume, cfg.killSoundPitch / 100.0F);
         }
     }
 

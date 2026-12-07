@@ -26,6 +26,17 @@ public class OmfConfig {
     public java.util.Set<String> enabledKillEffects = new java.util.LinkedHashSet<>(java.util.List.of("tnt"));
     // play only one random effect out of the enabled ones
     public boolean killEffectRandom = false;
+
+    // Particle amount multiplier for kill effects, percent (100 = as in the effect)
+    public int particleMultiplier = 100;
+
+    // Kill sound
+    public boolean killSoundEnabled = true;
+    public String killSoundId = "minecraft:entity.generic.explode";
+    // any registered sound id; if not empty it is used instead of killSoundId
+    public String killSoundCustomId = "";
+    public int killSoundVolume = 100;
+    public int killSoundPitch = 100;
     // also for mobs, not only players
     public boolean killEffectMobs = true;
 
@@ -64,6 +75,11 @@ public class OmfConfig {
         handScaleOff = Math.max(25, Math.min(200, handScaleOff));
         fireOffset = Math.max(-60, Math.min(20, fireOffset));
         if (enabledKillEffects == null) enabledKillEffects = new java.util.LinkedHashSet<>();
+        particleMultiplier = Math.max(25, Math.min(500, particleMultiplier));
+        killSoundVolume = Math.max(0, Math.min(200, killSoundVolume));
+        killSoundPitch = Math.max(50, Math.min(200, killSoundPitch));
+        if (killSoundId == null || killSoundId.isBlank()) killSoundId = "minecraft:entity.generic.explode";
+        if (killSoundCustomId == null) killSoundCustomId = "";
     }
 
     public void resetToDefaults() {
@@ -74,6 +90,12 @@ public class OmfConfig {
         killEffectEnabled = d.killEffectEnabled;
         enabledKillEffects = new java.util.LinkedHashSet<>(d.enabledKillEffects);
         killEffectRandom = d.killEffectRandom;
+        particleMultiplier = d.particleMultiplier;
+        killSoundEnabled = d.killSoundEnabled;
+        killSoundId = d.killSoundId;
+        killSoundCustomId = d.killSoundCustomId;
+        killSoundVolume = d.killSoundVolume;
+        killSoundPitch = d.killSoundPitch;
         killEffectMobs = d.killEffectMobs;
     }
 

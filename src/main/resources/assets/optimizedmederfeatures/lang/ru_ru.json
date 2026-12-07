@@ -19,5 +19,19 @@
   "omf.effect.totem": "Взрыв тотема",
   "omf.effect.hearts": "Сердечки",
   "omf.tip_none": "Отключить все килл-эффекты",
-  "omf.tip_add": "Добавить эффект: создаёт файл-шаблон и открывает папку (потом нажми «Перезагрузить файлы»)"
+  "omf.tip_add": "Добавить эффект: создаёт файл-шаблон и открывает папку (потом нажми «Перезагрузить файлы»)",
+  "omf.particles": "Количество частиц: %s%%",
+  "omf.sound_button": "Звук килла...",
+  "omf.sound_title": "Звук килла",
+  "omf.sound_enabled": "Звук килла: %s",
+  "omf.sound_volume": "Громкость: %s%%",
+  "omf.sound_pitch": "Высота тона: %s%%",
+  "omf.snd.entity.generic.explode": "Взрыв",
+  "omf.snd.item.totem.use": "Тотем",
+  "omf.snd.entity.lightning_bolt.thunder": "Гром",
+  "omf.snd.entity.experience_orb.pickup": "Шар опыта",
+  "omf.snd.entity.player.levelup": "Уровень",
+  "omf.snd.block.anvil.land": "Наковальня",
+  "omf.snd.entity.firework_rocket.blast": "Салют",
+  "omf.snd.entity.ender_dragon.growl": "Дракон"
 }

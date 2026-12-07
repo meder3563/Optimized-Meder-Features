@@ -2,6 +2,7 @@ package dev.meder.omf.effects;
 
 import com.google.gson.Gson;
 import dev.meder.omf.OptimizedMederFeatures;
+import dev.meder.omf.config.OmfConfig;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -144,7 +145,8 @@ public final class KillEffectManager {
                   "particles": [
                     { "type": "minecraft:end_rod", "count": 40, "spread": 0.3, "speed": 0.3 },
                     { "type": "minecraft:flame", "count": 15, "speed": 0.2, "vy": 0.05 }
-                  ]
+                  ],
+                  "sound": { "id": "minecraft:entity.firework_rocket.blast", "volume": 1.0, "pitch": 1.2 }
                 }
                 """;
         Files.writeString(DIR.resolve("example_sparkles.json"), example, StandardCharsets.UTF_8);
@@ -159,11 +161,13 @@ public final class KillEffectManager {
                   particles  - список частиц, у каждой:
                     type     - id частицы, например "minecraft:flame" или "minecraft:heart"
                                (все названия показывает автодополнение команды /particle в игре)
-                    count    - сколько частиц (до 200 на одну запись)
+                    count    - сколько частиц (до 1000 на одну запись, умножается на множитель из настроек)
                     spread   - случайный разброс места появления, в блоках
                     speed    - случайная скорость во все стороны
                     vx,vy,vz - фиксированная скорость (у части частиц vx = размер, например у explosion)
                     yOffset  - сдвиг по высоте от центра тела
+                  sound    - необязательно, свой звук эффекта: { "id": "minecraft:...", "volume": 1.0, "pitch": 1.0 }
+                             (если не указан, играет общий звук килла из настроек)
                 Работают только частицы без параметров (flame, heart, end_rod, totem_of_undying и подобные).
                 Если файл с ошибкой, он пропускается, причину смотри в logs/latest.log.
                 """;
@@ -187,7 +191,8 @@ public final class KillEffectManager {
 
     public static void play(KillEffectDef def, Level level, double x, double y, double z) {
         RandomSource r = level.getRandom();
-        int budget = 400;
+        double multiplier = OmfConfig.get().particleMultiplier / 100.0;
+        int budget = 3000;
         for (KillEffectDef.ParticleDef p : def.particles) {
             ParticleOptions options = resolve(p.type);
             if (options == null) {
@@ -196,7 +201,7 @@ public final class KillEffectManager {
                 }
                 continue;
             }
-            int count = Math.max(0, Math.min(200, p.count));
+            int count = Math.max(0, Math.min(1000, (int) Math.round(p.count * multiplier)));
             for (int i = 0; i < count; i++) {
                 if (budget-- <= 0) return;
                 double px = x + (r.nextDouble() - 0.5) * 2.0 * p.spread;
