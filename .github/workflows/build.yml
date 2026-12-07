@@ -2,11 +2,43 @@ name: Build
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Sort uploaded files into src folders
+        run: |
+          set -e
+          R=src/main/resources
+          for f in *.java; do
+            [ -f "$f" ] || continue
+            pkg=$(grep -m1 '^package ' "$f" | sed 's/^package \(.*\);.*/\1/' | tr -d '\r ')
+            [ -n "$pkg" ] || continue
+            dest="src/main/java/$(echo "$pkg" | tr . /)"
+            mkdir -p "$dest"
+            git mv -f "$f" "$dest/$f"
+          done
+          if [ -f mods.toml ]; then mkdir -p $R/META-INF; git mv -f mods.toml $R/META-INF/mods.toml; fi
+          if [ -f pack.mcmeta ]; then mkdir -p $R; git mv -f pack.mcmeta $R/pack.mcmeta; fi
+          for f in *.mixins.json; do
+            [ -f "$f" ] || continue
+            mkdir -p $R; git mv -f "$f" "$R/$f"
+          done
+          for f in ??_??.json; do
+            [ -f "$f" ] || continue
+            mkdir -p $R/assets/optimizedmederfeatures/lang; git mv -f "$f" "$R/assets/optimizedmederfeatures/lang/$f"
+          done
+          if [ -f build.yml ]; then git rm -q -f build.yml; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-sort uploaded files into src folders"
+            git push
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
