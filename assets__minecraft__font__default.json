@@ -1,0 +1,48 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "optimizedmederfeatures:font/hearts.png",
+      "ascent": 28,
+      "height": 28,
+      "chars": [
+        "\udb82\ude00\udb82\ude01\udb82\ude02"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "optimizedmederfeatures:font/hearts_gold.png",
+      "ascent": 44,
+      "height": 44,
+      "chars": [
+        "\udb82\ude03\udb82\ude04"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\udb82\ude10": 1.0,
+        "\udb82\ude11": 2.0,
+        "\udb82\ude12": 4.0,
+        "\udb82\ude13": 8.0,
+        "\udb82\ude14": 16.0,
+        "\udb82\ude15": 32.0,
+        "\udb82\ude16": 64.0,
+        "\udb82\ude17": 128.0
+      }
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\udb82\ude20": -1.0,
+        "\udb82\ude21": -2.0,
+        "\udb82\ude22": -4.0,
+        "\udb82\ude23": -8.0,
+        "\udb82\ude24": -16.0,
+        "\udb82\ude25": -32.0,
+        "\udb82\ude26": -64.0,
+        "\udb82\ude27": -128.0
+      }
+    }
+  ]
+}
