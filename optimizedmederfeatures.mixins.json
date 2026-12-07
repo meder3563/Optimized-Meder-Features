@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.meder.omf.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "fire.MixinScreenEffectRenderer",
+    "gui.MixinOptionsScreen",
+    "handsize.MixinItemInHandRenderer",
+    "killeffect.MixinLocalPlayer",
+    "killeffect.MixinMultiPlayerGameMode"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
