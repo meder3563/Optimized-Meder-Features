@@ -10,6 +10,15 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "optimizedmederfeatures:font/hearts_gold.png",
+      "ascent": 44,
+      "height": 44,
+      "chars": [
+        "\udb82\ude03\udb82\ude04"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "\udb82\ude10": 1.0,

@@ -20,7 +20,11 @@ public class MixinEntityRenderer {
         if (mode <= 0 || !(entity instanceof Player player)) return;
         Component base = cir.getReturnValue();
         if (base == null) return;
-        cir.setReturnValue(HeartsDisplay.decorate(base, player, mode));
+        try {
+            cir.setReturnValue(HeartsDisplay.decorate(base, player, mode));
+        } catch (Throwable ignored) {
+            // never break the name tag: keep the plain name if anything goes wrong
+        }
     }
 
 }
