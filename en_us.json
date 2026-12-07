@@ -1,0 +1,23 @@
+{
+  "omf.title": "Optimized Meder Features",
+  "omf.open": "Optimized Meder Features settings",
+  "omf.hand_main": "Main hand item size: %s%%",
+  "omf.hand_off": "Off hand item size: %s%%",
+  "omf.fire_height": "Fire height: %s",
+  "omf.reset": "Reset",
+  "omf.on": "ON",
+  "omf.off": "OFF",
+  "omf.kill_enabled": "Kill effects: %s",
+  "omf.kill_mobs": "On mobs: %s",
+  "omf.kill_random": "Random one: %s",
+  "omf.effects_list": "Effect list...",
+  "omf.effects_title": "Kill effects (%s/%s)",
+  "omf.effect_row": "%s: %s",
+  "omf.reload": "Reload files",
+  "omf.effect.tnt": "TNT explosion",
+  "omf.effect.fire": "Fire burst",
+  "omf.effect.totem": "Totem burst",
+  "omf.effect.hearts": "Hearts",
+  "omf.tip_none": "Turn all kill effects off",
+  "omf.tip_add": "Add effect: creates a template file and opens the folder (then press Reload files)"
+}
