@@ -78,9 +78,20 @@ public final class KillEffects {
             }
         }
         if (needGlobal) {
-            String id = cfg.killSoundCustomId != null && !cfg.killSoundCustomId.isBlank()
-                    ? cfg.killSoundCustomId : cfg.killSoundId;
-            KillSounds.play(level, x, y, z, id, volume, cfg.killSoundPitch / 100.0F);
+            List<String> ids = new ArrayList<>(cfg.killSounds);
+            if (cfg.killSoundCustomId != null && !cfg.killSoundCustomId.isBlank()) {
+                ids.add(cfg.killSoundCustomId);
+            }
+            if (ids.isEmpty()) return;
+            float pitch = cfg.killSoundPitch / 100.0F;
+            if (cfg.killSoundRandom) {
+                String id = ids.get(level.getRandom().nextInt(ids.size()));
+                KillSounds.play(level, x, y, z, id, volume, pitch);
+            } else {
+                for (String id : ids) {
+                    KillSounds.play(level, x, y, z, id, volume, pitch);
+                }
+            }
         }
     }
 

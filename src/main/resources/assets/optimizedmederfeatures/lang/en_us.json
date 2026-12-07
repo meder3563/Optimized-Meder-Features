@@ -22,7 +22,7 @@
   "omf.tip_add": "Add effect: creates a template file and opens the folder (then press Reload files)",
   "omf.particles": "Particle amount: %s%%",
   "omf.sound_button": "Kill sound...",
-  "omf.sound_title": "Kill sound",
+  "omf.sound_title": "Kill sound (up to 3)",
   "omf.sound_enabled": "Kill sound: %s",
   "omf.sound_volume": "Volume: %s%%",
   "omf.sound_pitch": "Pitch: %s%%",
@@ -33,5 +33,10 @@
   "omf.snd.entity.player.levelup": "Level up",
   "omf.snd.block.anvil.land": "Anvil",
   "omf.snd.entity.firework_rocket.blast": "Firework",
-  "omf.snd.entity.ender_dragon.growl": "Dragon"
+  "omf.snd.entity.ender_dragon.growl": "Dragon",
+  "omf.sound_random": "Random one: %s",
+  "omf.hearts": "Hearts: %s",
+  "omf.hearts.mode.0": "OFF",
+  "omf.hearts.mode.1": "number",
+  "omf.hearts.mode.2": "icons"
 }

@@ -19,6 +19,10 @@ public class OmfConfigScreen extends Screen {
         return Component.translatable(key, Component.translatable(value ? "omf.on" : "omf.off"));
     }
 
+    private static Component heartsLabel(int mode) {
+        return Component.translatable("omf.hearts", Component.translatable("omf.hearts.mode." + mode));
+    }
+
     @Override
     protected void init() {
         OmfConfig cfg = OmfConfig.get();
@@ -62,7 +66,12 @@ public class OmfConfigScreen extends Screen {
 
         this.addRenderableWidget(Button.builder(Component.translatable("omf.sound_button"),
                 b -> this.minecraft.setScreen(new KillSoundScreen(this)))
-                .bounds(x, y + 140, w, 20).build());
+                .bounds(x, y + 140, half, 20).build());
+
+        this.addRenderableWidget(Button.builder(heartsLabel(cfg.heartsMode), b -> {
+            cfg.heartsMode = (cfg.heartsMode + 1) % 3;
+            b.setMessage(heartsLabel(cfg.heartsMode));
+        }).bounds(right, y + 140, half, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.translatable("omf.reset"), b -> {
             OmfConfig.get().resetToDefaults();

@@ -20,6 +20,9 @@ public class OmfConfig {
     // Screen fire offset (vanilla = 0, lower = fire sits lower on screen)
     public int fireOffset = -30;
 
+    // Health above player names: 0 = off, 1 = number ("heart 18"), 2 = heart icons
+    public int heartsMode = 2;
+
     // Kill effects (client-side only, particles)
     public boolean killEffectEnabled = true;
     // ids of enabled effects (built-in ids: tnt, fire, totem, hearts; custom = file name without .json)
@@ -32,8 +35,10 @@ public class OmfConfig {
 
     // Kill sound
     public boolean killSoundEnabled = true;
-    public String killSoundId = "minecraft:entity.generic.explode";
-    // any registered sound id; if not empty it is used instead of killSoundId
+    // up to 3 selected sounds: all of them play, or one random if killSoundRandom is on
+    public java.util.List<String> killSounds = new java.util.ArrayList<>(java.util.List.of("minecraft:entity.generic.explode"));
+    public boolean killSoundRandom = false;
+    // any registered sound id; if not empty it plays in addition to the selected sounds
     public String killSoundCustomId = "";
     public int killSoundVolume = 100;
     public int killSoundPitch = 100;
@@ -75,10 +80,13 @@ public class OmfConfig {
         handScaleOff = Math.max(25, Math.min(200, handScaleOff));
         fireOffset = Math.max(-60, Math.min(20, fireOffset));
         if (enabledKillEffects == null) enabledKillEffects = new java.util.LinkedHashSet<>();
+        heartsMode = Math.max(0, Math.min(2, heartsMode));
         particleMultiplier = Math.max(25, Math.min(500, particleMultiplier));
         killSoundVolume = Math.max(0, Math.min(200, killSoundVolume));
         killSoundPitch = Math.max(50, Math.min(200, killSoundPitch));
-        if (killSoundId == null || killSoundId.isBlank()) killSoundId = "minecraft:entity.generic.explode";
+        if (killSounds == null) killSounds = new java.util.ArrayList<>();
+        killSounds.removeIf(id -> id == null || id.isBlank());
+        while (killSounds.size() > 3) killSounds.remove(0);
         if (killSoundCustomId == null) killSoundCustomId = "";
     }
 
@@ -90,9 +98,11 @@ public class OmfConfig {
         killEffectEnabled = d.killEffectEnabled;
         enabledKillEffects = new java.util.LinkedHashSet<>(d.enabledKillEffects);
         killEffectRandom = d.killEffectRandom;
+        heartsMode = d.heartsMode;
         particleMultiplier = d.particleMultiplier;
         killSoundEnabled = d.killSoundEnabled;
-        killSoundId = d.killSoundId;
+        killSounds = new java.util.ArrayList<>(d.killSounds);
+        killSoundRandom = d.killSoundRandom;
         killSoundCustomId = d.killSoundCustomId;
         killSoundVolume = d.killSoundVolume;
         killSoundPitch = d.killSoundPitch;

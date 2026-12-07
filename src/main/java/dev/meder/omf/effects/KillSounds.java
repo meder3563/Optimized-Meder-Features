@@ -30,6 +30,9 @@ public final class KillSounds {
             "minecraft:entity.ender_dragon.growl"
     );
 
+    /** How many sounds can be selected at once. */
+    public static final int MAX_SELECTED = 3;
+
     private static final Set<String> WARNED = new HashSet<>();
     private static Map<String, SoundEvent> cache;
 

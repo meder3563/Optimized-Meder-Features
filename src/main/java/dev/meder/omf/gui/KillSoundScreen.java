@@ -28,16 +28,14 @@ public class KillSoundScreen extends Screen {
         return Component.translatable(key, Component.translatable(value ? "omf.on" : "omf.off"));
     }
 
-    private static String effectiveId(OmfConfig cfg) {
-        return cfg.killSoundCustomId != null && !cfg.killSoundCustomId.isBlank() ? cfg.killSoundCustomId : cfg.killSoundId;
-    }
-
     @Override
     protected void init() {
         OmfConfig cfg = OmfConfig.get();
         int w = 260;
         int x = this.width / 2 - w / 2;
         int y = 34;
+        int half = w / 2 - 2;
+        int right = x + w / 2 + 2;
 
         Button titleLabel = Button.builder(this.title, b -> { }).bounds(x, 6, w, 20).build();
         titleLabel.active = false;
@@ -46,14 +44,19 @@ public class KillSoundScreen extends Screen {
         this.addRenderableWidget(Button.builder(onOff("omf.sound_enabled", cfg.killSoundEnabled), b -> {
             cfg.killSoundEnabled = !cfg.killSoundEnabled;
             b.setMessage(onOff("omf.sound_enabled", cfg.killSoundEnabled));
-        }).bounds(x, y, w, 20).build());
+        }).bounds(x, y, half, 20).build());
+
+        this.addRenderableWidget(Button.builder(onOff("omf.sound_random", cfg.killSoundRandom), b -> {
+            cfg.killSoundRandom = !cfg.killSoundRandom;
+            b.setMessage(onOff("omf.sound_random", cfg.killSoundRandom));
+        }).bounds(right, y, half, 20).build());
 
         this.addRenderableWidget(new OmfSlider(x, y + 22, w, 20, "omf.sound_volume", 0, 200, cfg.killSoundVolume,
                 v -> cfg.killSoundVolume = v));
         this.addRenderableWidget(new OmfSlider(x, y + 44, w, 20, "omf.sound_pitch", 50, 200, cfg.killSoundPitch,
                 v -> cfg.killSoundPitch = v));
 
-        // Sound tiles (click = choose + preview), paged if they do not fit
+        // Sound tiles: click = turn on/off (up to 3 at once) + preview. Paged if they do not fit.
         List<String> ids = KillSounds.PRESETS;
         int perPage = Math.max(1, (this.width - 2 * MARGIN + GAP) / (TILE + GAP));
         int pages = Math.max(1, (ids.size() + perPage - 1) / perPage);
@@ -68,16 +71,22 @@ public class KillSoundScreen extends Screen {
         for (int i = 0; i < shown; i++) {
             String id = ids.get(this.page * perPage + i);
             Button tile = Button.builder(Component.empty(), b -> {
-                        cfg.killSoundId = id;
-                        cfg.killSoundCustomId = "";
-                        KillSounds.preview(id, cfg.killSoundVolume / 100.0F, cfg.killSoundPitch / 100.0F);
+                        if (cfg.killSounds.contains(id)) {
+                            cfg.killSounds.remove(id);
+                        } else {
+                            cfg.killSounds.add(id);
+                            while (cfg.killSounds.size() > KillSounds.MAX_SELECTED) {
+                                cfg.killSounds.remove(0);
+                            }
+                            KillSounds.preview(id, cfg.killSoundVolume / 100.0F, cfg.killSoundPitch / 100.0F);
+                        }
                     })
                     .bounds(startX + i * (TILE + GAP), ty, TILE, TILE)
                     .tooltip(Tooltip.create(KillSounds.displayName(id)))
                     .build();
             this.addRenderableWidget(tile);
             this.addRenderableOnly(new TileRenderable(tile, this.font, TileRenderable.Kind.EFFECT,
-                    KillSounds.displayName(id), () -> id.equals(effectiveId(cfg))));
+                    KillSounds.displayName(id), () -> cfg.killSounds.contains(id)));
         }
 
         int ay = ty + TILE + 8;

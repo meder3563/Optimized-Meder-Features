@@ -22,7 +22,7 @@
   "omf.tip_add": "Добавить эффект: создаёт файл-шаблон и открывает папку (потом нажми «Перезагрузить файлы»)",
   "omf.particles": "Количество частиц: %s%%",
   "omf.sound_button": "Звук килла...",
-  "omf.sound_title": "Звук килла",
+  "omf.sound_title": "Звук килла (до 3)",
   "omf.sound_enabled": "Звук килла: %s",
   "omf.sound_volume": "Громкость: %s%%",
   "omf.sound_pitch": "Высота тона: %s%%",
@@ -33,5 +33,10 @@
   "omf.snd.entity.player.levelup": "Уровень",
   "omf.snd.block.anvil.land": "Наковальня",
   "omf.snd.entity.firework_rocket.blast": "Салют",
-  "omf.snd.entity.ender_dragon.growl": "Дракон"
+  "omf.snd.entity.ender_dragon.growl": "Дракон",
+  "omf.sound_random": "Случайный: %s",
+  "omf.hearts": "Сердечки: %s",
+  "omf.hearts.mode.0": "ВЫКЛ",
+  "omf.hearts.mode.1": "число",
+  "omf.hearts.mode.2": "значки"
 }
