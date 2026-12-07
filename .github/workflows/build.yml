@@ -31,6 +31,12 @@ jobs:
             [ -f "$f" ] || continue
             mkdir -p $R/assets/optimizedmederfeatures/lang; git mv -f "$f" "$R/assets/optimizedmederfeatures/lang/$f"
           done
+          for f in *__*; do
+            [ -f "$f" ] || continue
+            dest="$R/$(echo "$f" | sed 's/__/\//g')"
+            mkdir -p "$(dirname "$dest")"
+            git mv -f "$f" "$dest"
+          done
           if [ -f build.yml ]; then git rm -q -f build.yml; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
