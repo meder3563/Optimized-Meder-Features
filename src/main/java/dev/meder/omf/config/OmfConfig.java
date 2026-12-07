@@ -20,6 +20,15 @@ public class OmfConfig {
     // Screen fire offset (vanilla = 0, lower = fire sits lower on screen)
     public int fireOffset = -30;
 
+    // Kill effects (client-side only, particles)
+    public boolean killEffectEnabled = true;
+    // ids of enabled effects (built-in ids: tnt, fire, totem, hearts; custom = file name without .json)
+    public java.util.Set<String> enabledKillEffects = new java.util.LinkedHashSet<>(java.util.List.of("tnt"));
+    // play only one random effect out of the enabled ones
+    public boolean killEffectRandom = false;
+    // also for mobs, not only players
+    public boolean killEffectMobs = true;
+
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("optimizedmederfeatures.json");
     private static OmfConfig instance;
@@ -54,6 +63,7 @@ public class OmfConfig {
         handScaleMain = Math.max(25, Math.min(200, handScaleMain));
         handScaleOff = Math.max(25, Math.min(200, handScaleOff));
         fireOffset = Math.max(-60, Math.min(20, fireOffset));
+        if (enabledKillEffects == null) enabledKillEffects = new java.util.LinkedHashSet<>();
     }
 
     public void resetToDefaults() {
@@ -61,6 +71,10 @@ public class OmfConfig {
         handScaleMain = d.handScaleMain;
         handScaleOff = d.handScaleOff;
         fireOffset = d.fireOffset;
+        killEffectEnabled = d.killEffectEnabled;
+        enabledKillEffects = new java.util.LinkedHashSet<>(d.enabledKillEffects);
+        killEffectRandom = d.killEffectRandom;
+        killEffectMobs = d.killEffectMobs;
     }
 
     public static void save() {

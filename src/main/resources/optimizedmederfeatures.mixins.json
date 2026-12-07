@@ -6,7 +6,9 @@
   "client": [
     "fire.MixinScreenEffectRenderer",
     "gui.MixinOptionsScreen",
-    "handsize.MixinItemInHandRenderer"
+    "handsize.MixinItemInHandRenderer",
+    "killeffect.MixinLocalPlayer",
+    "killeffect.MixinMultiPlayerGameMode"
   ],
   "injectors": {
     "defaultRequire": 0
