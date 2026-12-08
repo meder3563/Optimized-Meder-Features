@@ -38,5 +38,17 @@
   "omf.hearts": "Hearts: %s",
   "omf.hearts.mode.0": "OFF",
   "omf.hearts.mode.1": "number",
-  "omf.hearts.mode.2": "icons"
+  "omf.hearts.mode.2": "icons",
+  "omf.opt_button": "Optimization...",
+  "omf.opt_title": "Optimization",
+  "omf.opt_particles": "Particle distance: %s blocks (0 = off)",
+  "omf.opt_entities": "Entity distance: %s blocks (0 = off)",
+  "omf.opt_fps": "FPS when window is not focused: %s (0 = off)",
+  "omf.opt_preset": "Apply FPS preset",
+  "omf.opt_preset_done": "FPS preset applied",
+  "omf.opt_preset_tip": "Render distance 8, simulation distance 6, fewer particles, no entity shadows, biome blend 1. Can be changed back in Video Settings.",
+  "omf.hearts.mode.3": "smart",
+  "omf.smart_hearts": "Smart hearts",
+  "omf.warn_1": "Careful, you may get banned",
+  "omf.warn_2": "for \"%s\"."
 }

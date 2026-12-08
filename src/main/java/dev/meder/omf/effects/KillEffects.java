@@ -1,5 +1,6 @@
 package dev.meder.omf.effects;
 
+import dev.meder.omf.OptimizedMederFeatures;
 import dev.meder.omf.config.OmfConfig;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,18 +19,45 @@ public final class KillEffects {
     private KillEffects() {
     }
 
+    private static void debug(String message, Object... args) {
+        if (OmfConfig.get().debugLog) {
+            OptimizedMederFeatures.LOGGER.info("[killfx] " + message, args);
+        }
+    }
+
     public static void onAttack(Entity attacked) {
         target = attacked;
         hitTime = System.currentTimeMillis();
+        debug("attack registered: '{}' id={} type={}", attacked.getName().getString(), attacked.getId(), attacked.getClass().getSimpleName());
+    }
+
+    /** Called when the client receives the "entity died" event (works on servers where health is hidden). */
+    public static void onDeathEvent(LivingEntity dead) {
+        if (target == null) return;
+        if (dead.getId() != target.getId()) {
+            debug("death event for id={} but tracked target is id={}", dead.getId(), target.getId());
+            return;
+        }
+        if (System.currentTimeMillis() - hitTime > 8000L) {
+            debug("death event for the target came too late (>8s after the hit), ignored");
+            target = null;
+            return;
+        }
+        debug("death event received for the target -> trigger");
+        target = null;
+        trigger(dead);
     }
 
     public static void tick() {
         if (target == null) return;
         if (System.currentTimeMillis() - hitTime > 8000L) {
+            debug("no death seen within 8s after the hit, target forgotten (target removed={}, health={})",
+                    target.isRemoved(), target instanceof LivingEntity l ? l.getHealth() : -1.0F);
             target = null;
             return;
         }
         if (target instanceof LivingEntity living && living.isDeadOrDying()) {
+            debug("health-based death detected -> trigger");
             target = null;
             trigger(living);
         }
@@ -37,7 +65,12 @@ public final class KillEffects {
 
     private static void trigger(LivingEntity entity) {
         OmfConfig cfg = OmfConfig.get();
-        if (!(entity instanceof Player) && !cfg.killEffectMobs) return;
+        debug("trigger: effects={}, sound={}, mobs={}, enabledEffects={}",
+                cfg.killEffectEnabled, cfg.killSoundEnabled, cfg.killEffectMobs, cfg.enabledKillEffects);
+        if (!(entity instanceof Player) && !cfg.killEffectMobs) {
+            debug("skipped: target is not a player and 'on mobs' is off");
+            return;
+        }
 
         Level level = entity.level();
         double x = entity.getX();

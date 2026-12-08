@@ -69,17 +69,26 @@ public class OmfConfigScreen extends Screen {
                 .bounds(x, y + 140, half, 20).build());
 
         this.addRenderableWidget(Button.builder(heartsLabel(cfg.heartsMode), b -> {
-            cfg.heartsMode = (cfg.heartsMode + 1) % 3;
+            cfg.heartsMode = (cfg.heartsMode + 1) % 4;
             b.setMessage(heartsLabel(cfg.heartsMode));
         }).bounds(right, y + 140, half, 20).build());
+
+        this.addRenderableWidget(Button.builder(Component.translatable("omf.opt_button"),
+                b -> this.minecraft.setScreen(new OptimizationScreen(this)))
+                .bounds(x, y + 162, w, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.translatable("omf.reset"), b -> {
             OmfConfig.get().resetToDefaults();
             this.rebuildWidgets();
-        }).bounds(x, y + 170, half, 20).build());
+        }).bounds(x, y + 192, half, 20).build());
 
-        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose())
-                .bounds(right, y + 170, half, 20).build());
+        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> {
+            if (OmfConfig.get().heartsMode == 3) {
+                this.minecraft.setScreen(new HeartsScreen(this.parent, Component.translatable("omf.smart_hearts")));
+            } else {
+                this.onClose();
+            }
+        }).bounds(right, y + 192, half, 20).build());
     }
 
     @Override

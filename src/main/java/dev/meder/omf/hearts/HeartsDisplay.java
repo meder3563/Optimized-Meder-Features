@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.Locale;
@@ -93,6 +94,14 @@ public final class HeartsDisplay {
         // return the cursor to the end of the name so the name tag width (and centering) stays unchanged
         out.append(shift(nameWidth - cursorRight));
         return out;
+    }
+
+    /** True if the player wears at least one armor piece (then an invisible player is still visible). */
+    public static boolean hasArmor(Player player) {
+        return !player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
+                || !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty()
+                || !player.getItemBySlot(EquipmentSlot.LEGS).isEmpty()
+                || !player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
     }
 
     private static float finite(float value) {

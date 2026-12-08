@@ -20,8 +20,20 @@ public class OmfConfig {
     // Screen fire offset (vanilla = 0, lower = fire sits lower on screen)
     public int fireOffset = -30;
 
-    // Health above player names: 0 = off, 1 = number ("heart 18"), 2 = heart icons
+    // Health above player names: 0 = off, 1 = number ("heart 18"), 2 = heart icons,
+    // 3 = smart (icons, and also above invisible players that wear armor - hearts only, never the name)
     public int heartsMode = 2;
+
+    // Writes what the kill effect detection sees into logs/latest.log (search for "killfx")
+    public boolean debugLog = true;
+
+    // Optimization
+    // Particles farther than this (blocks) are not created, 0 = off
+    public int particleDistance = 24;
+    // Non-player entities farther than this (blocks) are not rendered, 0 = off (minimum effective value 16)
+    public int entityDistance = 48;
+    // FPS limit while the game window is not focused, 0 = off
+    public int backgroundFps = 15;
 
     // Kill effects (client-side only, particles)
     public boolean killEffectEnabled = true;
@@ -47,13 +59,17 @@ public class OmfConfig {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("optimizedmederfeatures.json");
-    private static OmfConfig instance;
+    private static volatile OmfConfig instance;
 
-    public static synchronized OmfConfig get() {
-        if (instance == null) {
-            instance = read();
+    public static OmfConfig get() {
+        OmfConfig current = instance;
+        if (current != null) return current;
+        synchronized (OmfConfig.class) {
+            if (instance == null) {
+                instance = read();
+            }
+            return instance;
         }
-        return instance;
     }
 
     private static OmfConfig read() {
@@ -80,7 +96,10 @@ public class OmfConfig {
         handScaleOff = Math.max(25, Math.min(200, handScaleOff));
         fireOffset = Math.max(-60, Math.min(20, fireOffset));
         if (enabledKillEffects == null) enabledKillEffects = new java.util.LinkedHashSet<>();
-        heartsMode = Math.max(0, Math.min(2, heartsMode));
+        heartsMode = Math.max(0, Math.min(3, heartsMode));
+        particleDistance = Math.max(0, Math.min(64, particleDistance));
+        entityDistance = Math.max(0, Math.min(128, entityDistance));
+        backgroundFps = Math.max(0, Math.min(60, backgroundFps));
         particleMultiplier = Math.max(25, Math.min(500, particleMultiplier));
         killSoundVolume = Math.max(0, Math.min(200, killSoundVolume));
         killSoundPitch = Math.max(50, Math.min(200, killSoundPitch));
@@ -99,6 +118,9 @@ public class OmfConfig {
         enabledKillEffects = new java.util.LinkedHashSet<>(d.enabledKillEffects);
         killEffectRandom = d.killEffectRandom;
         heartsMode = d.heartsMode;
+        particleDistance = d.particleDistance;
+        entityDistance = d.entityDistance;
+        backgroundFps = d.backgroundFps;
         particleMultiplier = d.particleMultiplier;
         killSoundEnabled = d.killSoundEnabled;
         killSounds = new java.util.ArrayList<>(d.killSounds);

@@ -8,8 +8,13 @@
     "gui.MixinOptionsScreen",
     "handsize.MixinItemInHandRenderer",
     "hearts.MixinEntityRenderer",
+    "hearts.MixinLivingEntityRenderer",
+    "killeffect.MixinLivingEntity",
     "killeffect.MixinLocalPlayer",
-    "killeffect.MixinMultiPlayerGameMode"
+    "killeffect.MixinMultiPlayerGameMode",
+    "opt.MixinEntityRendererCulling",
+    "opt.MixinMinecraft",
+    "opt.MixinParticleEngine"
   ],
   "injectors": {
     "defaultRequire": 0
